@@ -30,3 +30,12 @@ export function canOpen(pathname: string, held: readonly string[], routes: reado
 export function firstAllowedHref(held: readonly string[], routes: readonly GatedRoute[]): string | undefined {
   return routes.find((r) => !r.permission || permissionSatisfied(held, r.permission))?.href;
 }
+
+/**
+ * Where to send someone right after login. Waiters skip the dashboard entirely
+ * (they have no dashboard permission, so landing there would just bounce them),
+ * kitchen staff go straight to the KDS, owners/managers keep the dashboard.
+ */
+export function landingHref(held: readonly string[], routes: readonly GatedRoute[]): string {
+  return firstAllowedHref(held, routes) ?? "/login";
+}

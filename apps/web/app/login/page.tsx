@@ -15,6 +15,8 @@ import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { useLogin, usePinLogin, usePinUsers, type PinUser } from "@/hooks/use-auth";
 import { ApiError } from "@/lib/api";
+import { landingHref } from "@/lib/route-access";
+import { NAV_ITEMS } from "@/components/layout/nav-items";
 import { cn } from "@/lib/utils";
 
 type Mode = "email" | "pin";
@@ -39,7 +41,7 @@ export default function LoginPage() {
   const onSubmit = (dto: LoginDto) => {
     setError(null);
     login.mutate(dto, {
-      onSuccess: () => router.push("/dashboard"),
+      onSuccess: ({ user }) => router.push(landingHref(user.permissions, NAV_ITEMS)),
       onError: (err) => {
         if (err instanceof ApiError && err.message === "TWO_FACTOR_REQUIRED") {
           setNeedsCode(true);
@@ -70,7 +72,7 @@ export default function LoginPage() {
     pinLogin.mutate(
       { userId: selectedUser.id, pin },
       {
-        onSuccess: () => router.push("/dashboard"),
+        onSuccess: ({ user }) => router.push(landingHref(user.permissions, NAV_ITEMS)),
         onError: (err) => {
           if (err instanceof ApiError) setError(err.message);
           else setError("Can't reach the server. Check your internet connection and try again.");

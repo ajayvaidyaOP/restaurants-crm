@@ -1,16 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { AppProviders } from "@/components/providers/app-providers";
 import "./globals.css";
 
-const geistSans = Geist({
+// Self-hosted (apps/web/public/fonts) instead of next/font/google on purpose:
+// docker builds and offline/air-gapped installs must not need
+// fonts.googleapis.com at build time, and a failed Google Fonts request used
+// to make the whole build/startup fail rather than fall back cleanly.
+const geistSans = localFont({
+  src: "../public/fonts/geist-sans-variable.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "../public/fonts/geist-mono-variable.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = {

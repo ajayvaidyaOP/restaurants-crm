@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DEFAULT_ROLE_PERMISSIONS } from "@restaurant-crm/types";
-import { canOpen, firstAllowedHref, requiredPermissionFor } from "./route-access.ts";
+import { canOpen, firstAllowedHref, landingHref, requiredPermissionFor } from "./route-access.ts";
 
 const routes = [
   { href: "/dashboard", permission: "dashboard.sales.view" },
@@ -33,6 +33,11 @@ test("only the four default roles open the dashboard", () => {
     .map(([role]) => role)
     .sort();
   assert.deepEqual(allowed, ["ACCOUNTANT", "ADMINISTRATOR", "CASHIER", "OWNER"]);
+});
+
+test("after login a waiter lands on the POS, an owner on the dashboard", () => {
+  assert.equal(landingHref(DEFAULT_ROLE_PERMISSIONS.WAITER, routes), "/pos");
+  assert.equal(landingHref(DEFAULT_ROLE_PERMISSIONS.OWNER, routes), "/dashboard");
 });
 
 test("kitchen staff are sent to the KDS, not the dashboard", () => {
