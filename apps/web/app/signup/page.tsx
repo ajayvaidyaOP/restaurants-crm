@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { registerSchema, type RegisterDto } from "@restaurant-crm/types";
+import type { z } from "zod";
 import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -23,7 +24,11 @@ export default function SignupPage() {
     register: field,
     handleSubmit,
     formState: { errors },
-  } = useForm<RegisterDto>({ resolver: zodResolver(registerSchema) });
+    // The form works on the schema's INPUT type (branchName is optional and
+    // defaulted by the schema) and hands the parsed OUTPUT to onSubmit.
+  } = useForm<z.input<typeof registerSchema>, unknown, RegisterDto>({
+    resolver: zodResolver(registerSchema),
+  });
 
   const onSubmit = (dto: RegisterDto) => {
     register.mutate(dto, {
