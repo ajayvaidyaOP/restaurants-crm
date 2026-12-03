@@ -1,5 +1,7 @@
 import { Button as ButtonPrimitive } from "@base-ui/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
+import Link from "next/link"
+import type * as React from "react"
 
 import { cn } from "@/lib/utils"
 
@@ -56,4 +58,46 @@ function Button({
   )
 }
 
-export { Button, buttonVariants }
+/**
+ * A link that looks like a button.
+ *
+ * `<Button render={<Link />}>` is not equivalent: Base UI's Button expects a
+ * native <button> and warns (and stamps `type="button"`) when the rendered
+ * element is an anchor. Navigation should stay a real link anyway — screen
+ * readers and "open in new tab" both depend on it — so this renders Next's
+ * Link with the same styling instead of a button-with-link-powers.
+ */
+function ButtonLink({
+  className,
+  variant = "default",
+  size = "default",
+  ...props
+}: React.ComponentProps<typeof Link> & VariantProps<typeof buttonVariants>) {
+  return (
+    <Link
+      data-slot="button"
+      data-variant={variant}
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  )
+}
+
+/** Same as ButtonLink, for plain anchors (downloads, external URLs). */
+function ButtonAnchor({
+  className,
+  variant = "default",
+  size = "default",
+  ...props
+}: React.ComponentProps<"a"> & VariantProps<typeof buttonVariants>) {
+  return (
+    <a
+      data-slot="button"
+      data-variant={variant}
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  )
+}
+
+export { Button, ButtonAnchor, ButtonLink, buttonVariants }

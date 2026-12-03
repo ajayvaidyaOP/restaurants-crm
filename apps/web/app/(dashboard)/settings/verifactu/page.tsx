@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { toast } from "sonner";
 import { SettingsTabs } from "@/components/settings/settings-tabs";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonAnchor } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -212,9 +212,9 @@ function Records({ branchId, s }: { branchId: string; s: VerifactuSettings }) {
           >
             Send now
           </Button>
-          <Button variant="outline" size="sm" render={<a href={`/api/v1/verifactu/export.xml?branchId=${encodeURIComponent(branchId)}`} />}>
+          <ButtonAnchor variant="outline" size="sm" href={`/api/v1/verifactu/export.xml?branchId=${encodeURIComponent(branchId)}`}>
             Export XML
-          </Button>
+          </ButtonAnchor>
         </div>
       </div>
       {result && (

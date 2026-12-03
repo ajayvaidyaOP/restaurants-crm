@@ -5,7 +5,7 @@ import { toast } from "sonner";
 import { RestoreBackupDialog } from "@/components/settings/restore-backup-dialog";
 import { SettingsTabs } from "@/components/settings/settings-tabs";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { Button, ButtonAnchor } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -154,7 +154,7 @@ export default function BackupPage() {
               private cloud folder. Contains customer and sales data, so store it safely.
             </p>
           </div>
-          <Button render={<a href={LOCAL_BACKUP_URL} download />}>Download backup now</Button>
+          <ButtonAnchor href={LOCAL_BACKUP_URL} download>Download backup now</ButtonAnchor>
         </div>
       </Card>
 
@@ -380,13 +380,9 @@ export default function BackupPage() {
                   <TableCell className="text-right">
                     <div className="flex items-center justify-end gap-1">
                       {b.status === "VERIFIED" ? (
-                        <Button
-                          size="sm"
-                          variant="ghost"
-                          render={<a href={backupDownloadUrl(b.id)} />}
-                        >
+                        <ButtonAnchor size="sm" variant="ghost" href={backupDownloadUrl(b.id)}>
                           Download
-                        </Button>
+                        </ButtonAnchor>
                       ) : (
                         <Button size="sm" variant="ghost" disabled>
                           Download

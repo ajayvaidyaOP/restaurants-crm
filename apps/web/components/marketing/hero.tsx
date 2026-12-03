@@ -2,8 +2,7 @@
 
 import { ArrowRight, Github } from "lucide-react";
 import { motion } from "motion/react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { ButtonAnchor, ButtonLink } from "@/components/ui/button";
 import { downloadHref } from "@/lib/downloads";
 import { PosMockup } from "@/components/marketing/pos-mockup";
 
@@ -61,19 +60,19 @@ export function Hero() {
           transition={{ duration: 0.4, delay: 0.48, ease: [0.22, 1, 0.36, 1] }}
           className="mt-9 flex flex-col items-center gap-3 sm:flex-row"
         >
-          <Button size="lg" className="h-11 px-6 text-[15px]" render={<Link href="/signup" />}>
+          <ButtonLink size="lg" className="h-11 px-6 text-[15px]" href="/signup">
             Get started free
             <ArrowRight className="size-4" data-icon="inline-end" />
-          </Button>
-          <Button
+          </ButtonLink>
+          <ButtonAnchor
             variant="outline"
             size="lg"
             className="h-11 px-6 text-[15px]"
-            render={<a href={downloadHref("github")} />}
+            href={downloadHref("github")}
           >
             <Github className="size-4" data-icon="inline-start" />
             View on GitHub
-          </Button>
+          </ButtonAnchor>
         </motion.div>
       </div>
 

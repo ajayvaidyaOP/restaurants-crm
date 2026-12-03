@@ -1,6 +1,5 @@
 import { CalendarPlus, ChefHat, LayoutGrid, ShoppingCart, UtensilsCrossed } from "lucide-react";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 
 const ACTIONS = [
   { href: "/pos", label: "New order", icon: ShoppingCart },
@@ -17,10 +16,10 @@ export function QuickActions() {
   return (
     <div className="flex flex-wrap gap-2">
       {ACTIONS.map((action) => (
-        <Button key={action.href} variant="outline" size="sm" render={<Link href={action.href} />}>
+        <ButtonLink key={action.href} variant="outline" size="sm" href={action.href}>
           <action.icon className="h-4 w-4" />
           {action.label}
-        </Button>
+        </ButtonLink>
       ))}
     </div>
   );

@@ -1,6 +1,5 @@
-import Link from "next/link";
 import { Logo } from "@/components/layout/logo";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 
 // Shown at "/" once this self-hosted instance already has a restaurant set
 // up (see useSetupStatus / MarketingHomePage) — the full marketing pitch
@@ -18,12 +17,12 @@ export function ClaimedLanding() {
         This instance is already set up. Sign in to your dashboard, or check the docs.
       </p>
       <div className="mt-8 flex items-center gap-3">
-        <Button size="lg" render={<Link href="/login" />}>
+        <ButtonLink size="lg" href="/login">
           Sign in
-        </Button>
-        <Button variant="outline" size="lg" render={<Link href="/docs" />}>
+        </ButtonLink>
+        <ButtonLink variant="outline" size="lg" href="/docs">
           View documentation
-        </Button>
+        </ButtonLink>
       </div>
     </div>
   );

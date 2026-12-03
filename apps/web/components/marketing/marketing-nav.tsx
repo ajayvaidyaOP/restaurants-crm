@@ -4,7 +4,7 @@ import { Github, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "@/components/layout/logo";
-import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button";
 import { downloadHref } from "@/lib/downloads";
 
 const links = [
@@ -46,12 +46,12 @@ export function MarketingNav() {
             <Github className="size-4" />
             GitHub
           </a>
-          <Button variant="ghost" size="default" render={<Link href="/login" />}>
+          <ButtonLink variant="ghost" size="default" href="/login">
             Sign in
-          </Button>
-          <Button variant="default" size="default" render={<Link href="/signup" />}>
+          </ButtonLink>
+          <ButtonLink variant="default" size="default" href="/signup">
             Get started free
-          </Button>
+          </ButtonLink>
         </div>
 
         <button
@@ -79,12 +79,12 @@ export function MarketingNav() {
               </a>
             ))}
             <div className="mt-2 flex flex-col gap-2">
-              <Button variant="outline" render={<Link href="/login" />}>
+              <ButtonLink variant="outline" href="/login">
                 Sign in
-              </Button>
-              <Button variant="default" render={<Link href="/signup" />}>
+              </ButtonLink>
+              <ButtonLink variant="default" href="/signup">
                 Get started free
-              </Button>
+              </ButtonLink>
             </div>
           </nav>
         </div>
