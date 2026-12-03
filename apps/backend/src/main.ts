@@ -1,3 +1,4 @@
+import type { Response } from 'express';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { NestFactory } from '@nestjs/core';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
@@ -122,7 +123,7 @@ async function bootstrap() {
   // A bare GET / used to 404 with a JSON error, which looks like a broken
   // deployment when someone opens the API port directly. Say what this
   // service is and where the useful endpoints are instead.
-  app.getHttpAdapter().get('/', (_req: unknown, res: any) => {
+  app.getHttpAdapter().get('/', (_req: unknown, res: Response) => {
     res.json({
       service: 'Restaurant CRM API',
       status: 'ok',
@@ -152,8 +153,6 @@ async function bootstrap() {
 
   const port = process.env.PORT ?? 4000;
   await app.listen(port);
-  console.log(
-    `Restaurant CRM API listening on :${port} (docs at /api/docs)`,
-  );
+  console.log(`Restaurant CRM API listening on :${port} (docs at /api/docs)`);
 }
 void bootstrap();
