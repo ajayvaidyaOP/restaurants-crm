@@ -106,12 +106,30 @@ async function bootstrap() {
     }),
   );
   app.use(cookieParser());
+  // CORS_ORIGIN accepts a comma-separated list so one deployment can allow
+  // localhost plus a proxied preview/LAN host without redeploying.
+  const corsOrigins = (process.env.CORS_ORIGIN ?? 'http://localhost:1995')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
   app.enableCors({
-    origin: process.env.CORS_ORIGIN ?? 'http://localhost:1995',
+    origin: corsOrigins.length === 1 ? corsOrigins[0] : corsOrigins,
     credentials: true,
   });
   app.setGlobalPrefix('api');
   app.useStaticAssets(uploadsDir(), { prefix: '/api/uploads/' });
+
+  // A bare GET / used to 404 with a JSON error, which looks like a broken
+  // deployment when someone opens the API port directly. Say what this
+  // service is and where the useful endpoints are instead.
+  app.getHttpAdapter().get('/', (_req: unknown, res: any) => {
+    res.json({
+      service: 'Restaurant CRM API',
+      status: 'ok',
+      docs: '/api/docs',
+      health: '/api/health',
+    });
+  });
 
   // Full route/schema map — genuinely useful in dev, but an unauthenticated
   // information-disclosure surface (every endpoint shape, DTO field, and
