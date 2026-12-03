@@ -46,13 +46,31 @@ function Button({
   className,
   variant = "default",
   size = "default",
+  render,
+  nativeButton,
   ...props
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
+  // Base UI's Button assumes it is rendering a real <button> and logs
+  // "expected a native <button>" whenever `render` swaps in an anchor. The
+  // styled links below exist for the common case, but this guard keeps a
+  // stray `render={<a/>}`/`<Link/>` anywhere in the app from turning into a
+  // console error (and from stamping button semantics onto a link): when the
+  // caller did not say otherwise and the render target is not a button tag,
+  // declare it non-native. Parse the type string rather than trusting the
+  // element type, since Link renders an anchor.
+  const rendersNonButton =
+    nativeButton === undefined &&
+    render !== undefined &&
+    typeof render !== "function" &&
+    (render.type as string) !== "button";
+
   return (
     <ButtonPrimitive
       data-slot="button"
       data-variant={variant}
       className={cn(buttonVariants({ variant, size, className }))}
+      render={render}
+      nativeButton={nativeButton ?? !rendersNonButton}
       {...props}
     />
   )
